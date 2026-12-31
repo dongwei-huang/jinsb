@@ -1,0 +1,57 @@
+{
+ "name": "dongwei-huang's jinsb source",
+ "description": "Extra SpringBoard tweaks for jinsb: ClearDock, Disable App Library, Disable Icon Fly-In, Double-Tap to Lock and Drag Coefficient.",
+ "packages": [
+  {
+   "id": "com.34306.cleardock",
+   "name": "ClearDock",
+   "version": "1.1",
+   "author": "34306",
+   "description": "Removes the glass behind the Home Screen dock and the floating dock (iPhone Duo, iPad), so the icons stand on the wallpaper.",
+   "section": "Dock",
+   "file": "packages/com.34306.cleardock-1.1.json",
+   "sha256": "721eaea8ae3f1fc37d1f16737586032203d613cec545597fd8094cbca5690464"
+  },
+  {
+   "id": "com.34306.disable-app-library",
+   "name": "Disable App Library",
+   "version": "1.1",
+   "author": "34306",
+   "description": "Removes the App Library page at the end of the Home Screen. Turning it off restores the page right away.",
+   "section": "SpringBoard",
+   "file": "packages/com.34306.disable-app-library-1.1.json",
+   "sha256": "48bdfacb12c72952cf616dc9db4d040a0ac3413dcbda529a9dbc43b8e85ac200"
+  },
+  {
+   "id": "com.34306.disable-icon-flyin",
+   "name": "Disable Icon Fly-In",
+   "version": "1.1",
+   "author": "34306",
+   "description": "Skips the spring animation that plays when Home Screen icons appear after unlock or app switch.",
+   "section": "SpringBoard",
+   "file": "packages/com.34306.disable-icon-flyin-1.1.json",
+   "sha256": "ae56f602414530bfa72a6c4897640e4c13e40d23faeadbc6d10382fddbd9cf62"
+  },
+  {
+   "id": "com.34306.double-tap-to-lock",
+   "name": "Double-Tap to Lock",
+   "version": "1.1",
+   "author": "34306",
+   "description": "Double-tap an empty area of the Home Screen or Lock Screen to lock the device.",
+   "section": "SpringBoard",
+   "file": "packages/com.34306.double-tap-to-lock-1.1.json",
+   "sha256": "0ccb353006320e9c4c427a773a74bc3c8045dadaea99e56382b9b6533b12615d"
+  },
+  {
+   "id": "com.34306.drag-coefficient",
+   "name": "Drag Coefficient",
+   "version": "1.1",
+   "author": "34306",
+   "description": "Overrides SpringBoard's UI animation drag coefficient to make UIKit animations faster or slower.",
+   "section": "SpringBoard",
+   "file": "packages/com.34306.drag-coefficient-1.1.json",
+   "sha256": "35785f0bb0484ac88b8d3011f2d5b619d74f95b148c4675e3b9db99ab3430b19"
+  }
+ ],
+ "icon": "icon.png"
+}

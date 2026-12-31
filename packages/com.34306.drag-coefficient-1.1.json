@@ -1,0 +1,24 @@
+{
+ "id": "com.34306.drag-coefficient",
+ "name": "Drag Coefficient",
+ "version": "1.1",
+ "author": "34306",
+ "description": "Overrides SpringBoard's UI animation drag coefficient to make UIKit animations faster or slower.",
+ "section": "SpringBoard",
+ "prefs": [
+  {
+   "key": "value",
+   "title": "Animation coefficient",
+   "kind": "slider",
+   "default": 0.5,
+   "min": 0.05,
+   "max": 2.0,
+   "step": 0.01
+  },
+  {
+   "kind": "note",
+   "title": "1.00 is stock, 0.50 is 2× faster, 0.25 is 4× faster; minimum 0.01."
+  }
+ ],
+ "script": "// Drag Coefficient - applies Script.m's setDragCoefficient() bridge to\n// SpringBoard's __SetUIAnimationDragCoefficient. 1.0 is stock, 0.5 is 2x faster.\nfunction apply() {\n  const raw = Number(pref(\"value\"));\n  const value = isFinite(raw) ? Math.max(0.01, Math.min(4, raw)) : 1.0;\n  const ok = setDragCoefficient(value);\n  log(\"drag coefficient\", value, ok ? \"applied\" : \"failed\");\n}\napply();\nonPrefs(apply);\nonSwitch(state => {\n  if (state) apply();\n  else {\n    const ok = setDragCoefficient(1.0);\n    log(\"drag coefficient reset to 1.0\", ok ? \"applied\" : \"failed\");\n  }\n});\n"
+}

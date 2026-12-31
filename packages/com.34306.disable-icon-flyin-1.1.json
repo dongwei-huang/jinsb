@@ -1,0 +1,10 @@
+{
+ "id": "com.34306.disable-icon-flyin",
+ "name": "Disable Icon Fly-In",
+ "version": "1.1",
+ "author": "34306",
+ "description": "Skips the spring animation that plays when Home Screen icons appear after unlock or app switch.",
+ "section": "SpringBoard",
+ "prefs": [],
+ "script": "// Disable Icon Fly-In - turn off SpringBoard's icon fly-in flag and stop the\n// cover-sheet fly-in animator from preparing its animation.\nfunction responds(obj, sel) {\n  if (!obj) return false;\n  try { return !!obj.call(\"respondsToSelector:\", sel); } catch (e) { return false; }\n}\nfunction presentationManager() {\n  const clsMgr = cls(\"SBCoverSheetPresentationManager\");\n  if (!clsMgr) return null;\n  for (const sel of [\"sharedInstanceForMainDisplayIfExists\", \"sharedInstanceForMainDisplay\", \"sharedInstance\"]) {\n    if (!responds(clsMgr, sel)) continue;\n    try {\n      const mgr = clsMgr.call(sel);\n      if (mgr) return mgr;\n    } catch (e) { log(sel, e); }\n  }\n  return null;\n}\nlet mgr = presentationManager();\nfunction disableFlyIn() {\n  if (!mgr) mgr = presentationManager();\n  if (mgr && responds(mgr, \"disableIconFlyInAnimation:\")) {\n    mgr.disableIconFlyInAnimation_(true);\n    whenGone(mgr, \"disableIconFlyInAnimation:\", 0);\n    log(\"icon fly-in flag disabled\");\n  } else {\n    log(\"disableIconFlyInAnimation: not available\");\n  }\n}\nif (mgr) disableFlyIn();\nelse log(\"SBCoverSheetPresentationManager not found\");\n\n// Returning 0 from the hook skips the original void method (same as Cyanide's\n// method replacement, which returns 0).\nhook(\"SBCoverSheetIconFlyInAnimator\", \"prepareWithVelocity:forFlyIn:\", (self, orig, velocity, flyIn) => 0);\n\nonSwitch(state => {\n  if (!mgr) mgr = presentationManager();\n  if (mgr && responds(mgr, \"disableIconFlyInAnimation:\"))\n    mgr.disableIconFlyInAnimation_(!!state);\n  log(\"icon fly-in\", state ? \"disabled\" : \"restored\");\n});\n"
+}
