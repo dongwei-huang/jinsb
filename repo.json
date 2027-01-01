@@ -3,6 +3,16 @@
  "description": "Tweaks by dongwei-huang for jinsb. Add https://dongwei-huang.github.io/jinsb/ in Sources.",
  "packages": [
   {
+   "id": "com.dongweihuang.doubletapshot",
+   "name": "状态栏双击截屏",
+   "version": "1.1",
+   "author": "dongwei-huang",
+   "description": "双击状态栏截屏（系统截屏），单击仍保留系统的回顶部。安装后需在 jinsb 里点一次 Inject 才会启动。不写文件、不记日志。",
+   "section": "System",
+   "file": "packages/com.dongweihuang.doubletapshot-1.1.json",
+   "sha256": "421d7eeeaf3a2f3f5725d4e4014a377baf0b8763b95651258c3cae2bbf2e1f37"
+  },
+  {
    "id": "com.dongweihuang.statusbarshot",
    "name": "StatusBarShot",
    "version": "1.0",
