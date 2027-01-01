@@ -75,6 +75,16 @@
    "section": "Status Bar",
    "file": "packages/com.dongweihuang.duobar.capsule-1.1.4.json",
    "sha256": "8908d6e45d2faa2a085c523c87b33e7dad01f7db419dee728c253a71d9ea8b87"
+  },
+  {
+   "id": "com.dongweihuang.hidestatusbaricons",
+   "name": "隐藏状态栏图标",
+   "version": "1.0.0",
+   "author": "dongwei-huang",
+   "description": "隐藏状态栏里的静音铃铛（静音模式）和 VPN 图标，时间、Wi‑Fi、信号、电量等其它图标不受影响。改完即生效；安装后需在 jinsb 里点一次 Inject 才会启动。",
+   "section": "Status Bar",
+   "file": "packages/com.dongweihuang.hidestatusbaricons-1.0.0.json",
+   "sha256": "24371277d8a1ecdddcf259c077198905d6c7f4f23169a5d0947ea36eb38ac715"
   }
  ],
  "icon": "icon.png"
