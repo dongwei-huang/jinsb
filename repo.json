@@ -14,13 +14,13 @@
   },
   {
    "id": "com.dongweihuang.statusbartriggers",
-   "name": "StatusBar Triggers",
-   "version": "1.0",
+   "name": "状态栏双击截屏",
+   "version": "1.2",
    "author": "dongwei-huang",
-   "description": "Run an action on a status bar gesture: double tap, triple tap, hold, swipe left or swipe right.",
+   "description": "双击状态栏截屏（系统截屏），单击仍保留系统的回顶部。",
    "section": "System",
-   "file": "packages/com.dongweihuang.statusbartriggers-1.0.json",
-   "sha256": "8e76e1be00a0219cf40f2d7d0416cf89c6f6b8352745a664175a8ab3a1eaff9f"
+   "file": "packages/com.dongweihuang.statusbartriggers-1.2.json",
+   "sha256": "4958f4051f6b2370bae7021504cc3f8aef9f284597dd823b3af5290899d429dd"
   }
  ],
  "icon": "icon.png"
