@@ -65,6 +65,16 @@
    "section": "System",
    "file": "packages/com.dongweihuang.statusbarshot-1.0.json",
    "sha256": "94c446342ded7971bccba1557ab4da32f01ad3a4b1b7756869951a8772368a93"
+  },
+  {
+   "id": "com.dongweihuang.duobar.capsule",
+   "name": "DuoBar 胶囊状态栏",
+   "version": "1.1.1",
+   "author": "Lober26 / dongwei-huang",
+   "description": "状态栏右侧的胶囊指示器：电量百分比、Wi‑Fi 和四格蜂窝信号。可调大小、位置以及与灵动岛的间距。基于 Lober26 的 DuoBar Capsule 1.1.0 修改：界面汉化，并修复打开／关闭主屏文件夹时一瞬间闪回系统原图标的问题。DuoBar 系列只开一个，原版请先禁用。",
+   "section": "Status Bar",
+   "file": "packages/com.dongweihuang.duobar.capsule-1.1.1.json",
+   "sha256": "a5b5e2b7e96499ac689c1daaac74346300bd341d22c21af1672125f6c04eb382"
   }
  ],
  "icon": "icon.png"
