@@ -1,0 +1,16 @@
+{
+ "id": "com.dongweihuang.doubletapshot.douyin",
+ "name": "状态栏双击截屏 · 抖音",
+ "version": "1.0",
+ "author": "dongwei-huang",
+ "description": "在抖音里双击状态栏（或向右滑状态栏）截屏。配合「状态栏双击截屏」1.3 及以上使用，在 jinsb 的 Apps 页面对抖音点 Inject 后生效；不写文件、不记日志。",
+ "section": "System",
+ "app": "com.ss.iphone.ugc.Aweme",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "这个脚本运行在抖音里：在抖音里双击状态栏（或在状态栏上向右滑）就通知 SpringBoard 里的「状态栏双击截屏」截屏。请先装主包「状态栏双击截屏」1.3 并在 Sources 里装好本包，然后到 jinsb 的 Apps 页面选择抖音点 Inject。抖音被关掉后需要再去 Apps 页面点一次 Inject。"
+  }
+ ],
+ "script": "// 状态栏双击截屏 · App 内\n// App 里的状态栏由 App 自己的 UIStatusBarManager 处理，SpringBoard 的「状态栏双击截屏」看不到这些触摸。\n// 这个脚本运行在 App 进程里：350 毫秒内在状态栏上点两次（hook UIStatusBarManager 的 handleTapAction:），\n// 或在 App 的状态栏窗口（若有 UIStatusBarWindow）向右滑，就发一条 Darwin 通知，\n// 由 SpringBoard 里的「状态栏双击截屏」调用系统截屏。脚本不写任何文件，也不调用日志。\nconst NOTIFY = \"com.dongweihuang.doubletapshot/shot\";\nconst MAX_TIME = 400;          // 一次点击最长按下时间（毫秒）\nconst MAX_MOVE = 14;           // 点击允许的最大位移（点）\nconst DOUBLE_GAP = 350;        // 两次点击的最大间隔（毫秒）\nconst COALESCE = 45;           // 去重（毫秒）\nconst COOLDOWN = 1000;         // 上报后的冷却时间（毫秒）\nconst SWIPE_MIN = 40;          // 向右滑的最小水平距离（点）\nconst SWIPE_TIME = 600;        // 向右滑的最长时间（毫秒）\nconst SWIPE_TILT = 24;         // 向右滑允许的上下偏移（点）\n\nlet on = true, down = null, lastTapAt = 0, quietUntil = 0, taps = [];\n\nfunction fire() {\n  const now = Date.now();\n  if (now < quietUntil) return;\n  quietUntil = now + COOLDOWN;\n  try { post(NOTIFY); } catch (e) { }\n}\n\nfunction countTap(now) {\n  if (!on || now - lastTapAt < COALESCE) return;\n  lastTapAt = now;\n  taps = taps.filter(t => now - t < DOUBLE_GAP);\n  taps.push(now);\n  if (taps.length < 2) return;\n  taps = [];\n  fire();\n}\n\nfunction look(event) {\n  if (!on || Number(event.type()) !== 0) return;                   // 0: 触摸事件\n  const set = event.allTouches();\n  if (!set || Number(set.count()) !== 1) { down = null; return; }  // 只认单指\n  const touch = set.anyObject();\n  if (!touch) return;\n  const phase = Number(touch.phase()), win = touch.window();\n  if (!win) { down = null; return; }\n  const point = touch.locationInView_(win), x = Number(point[0]), y = Number(point[1]), now = Date.now();\n  if (phase === 0) { down = { x: x, y: y, at: now }; return; }     // 按下\n  if (phase === 4) { down = null; return; }                        // 取消\n  if (phase !== 3 || !down) return;                                // 只在抬起时判定\n  const from = down; down = null;\n  const dx = x - from.x, dy = y - from.y, held = now - from.at;\n  if (dx >= SWIPE_MIN && Math.abs(dy) <= SWIPE_TILT && held <= SWIPE_TIME) {  // 向右滑\n    taps = [];\n    fire();\n    return;\n  }\n  if (held > MAX_TIME) return;                                     // 长按不算点击\n  if (dx * dx + dy * dy > MAX_MOVE * MAX_MOVE) return;             // 滑动/拖动不算点击\n  countTap(now);\n}\n\nlet ok = false;\ntry {\n  ok = hook(\"UIStatusBarManager\", \"handleTapAction:\", (self, orig, action) => {\n    try { if (on) countTap(Date.now()); } catch (e) { }\n    orig();\n  });\n} catch (e) { ok = false; }\nif (ok) {\n  try { if (cls(\"UIStatusBarWindow\")) hook(\"UIStatusBarWindow\", \"sendEvent:\", (self, orig, event) => { try { look(event); } catch (e) { } orig(); }); } catch (e) { }\n  onSwitch(state => { on = state; down = null; taps = []; lastTapAt = 0; quietUntil = 0; });\n}\n"
+}

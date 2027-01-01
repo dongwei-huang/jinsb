@@ -5,12 +5,56 @@
   {
    "id": "com.dongweihuang.doubletapshot",
    "name": "状态栏双击截屏",
-   "version": "1.2",
+   "version": "1.3",
    "author": "dongwei-huang",
-   "description": "双击状态栏或在状态栏上向右滑截屏（系统截屏），单击仍保留系统的回顶部。安装后需在 jinsb 里点一次 Inject 才会启动。不写文件、不记日志。",
+   "description": "双击状态栏或在状态栏上向右滑截屏（系统截屏），单击仍保留系统的回顶部。主屏、锁屏直接生效；App 内需另装对应的「App 内」包。安装后需在 jinsb 里点一次 Inject 才会启动。不写文件、不记日志。",
    "section": "System",
-   "file": "packages/com.dongweihuang.doubletapshot-1.2.json",
-   "sha256": "f6b3e96556836f4f0f48eea062bca8ac15b370bfc77898924f258f0a57c25bf2"
+   "file": "packages/com.dongweihuang.doubletapshot-1.3.json",
+   "sha256": "dfe9365ec4c3b8672ce9eec898db4d503a71f97e36954b3e24e111ff8610bfe8"
+  },
+  {
+   "id": "com.dongweihuang.doubletapshot.alipay",
+   "name": "状态栏双击截屏 · 支付宝",
+   "version": "1.0",
+   "author": "dongwei-huang",
+   "description": "在支付宝里双击状态栏（或向右滑状态栏）截屏。配合「状态栏双击截屏」1.3 及以上使用，在 jinsb 的 Apps 页面对支付宝点 Inject 后生效；不写文件、不记日志。",
+   "section": "System",
+   "app": "com.alipay.iphoneclient",
+   "file": "packages/com.dongweihuang.doubletapshot.alipay-1.0.json",
+   "sha256": "adfcfe820ecbb7f27a6a186bd1075e6409cdb65d5ae4a7edbed311d86cc03293"
+  },
+  {
+   "id": "com.dongweihuang.doubletapshot.douyin",
+   "name": "状态栏双击截屏 · 抖音",
+   "version": "1.0",
+   "author": "dongwei-huang",
+   "description": "在抖音里双击状态栏（或向右滑状态栏）截屏。配合「状态栏双击截屏」1.3 及以上使用，在 jinsb 的 Apps 页面对抖音点 Inject 后生效；不写文件、不记日志。",
+   "section": "System",
+   "app": "com.ss.iphone.ugc.Aweme",
+   "file": "packages/com.dongweihuang.doubletapshot.douyin-1.0.json",
+   "sha256": "c32819d23f7dfc187aefe51f550f60f4fa3e7a30045d401941ce0d6782a99e73"
+  },
+  {
+   "id": "com.dongweihuang.doubletapshot.safari",
+   "name": "状态栏双击截屏 · Safari",
+   "version": "1.0",
+   "author": "dongwei-huang",
+   "description": "在Safari里双击状态栏（或向右滑状态栏）截屏。配合「状态栏双击截屏」1.3 及以上使用，在 jinsb 的 Apps 页面对Safari点 Inject 后生效；不写文件、不记日志。",
+   "section": "System",
+   "app": "com.apple.mobilesafari",
+   "file": "packages/com.dongweihuang.doubletapshot.safari-1.0.json",
+   "sha256": "03b16472344d511caa9dbfdd90539fecc07ff001a5777a59e9be7aabe4a4acd2"
+  },
+  {
+   "id": "com.dongweihuang.doubletapshot.wechat",
+   "name": "状态栏双击截屏 · 微信",
+   "version": "1.0",
+   "author": "dongwei-huang",
+   "description": "在微信里双击状态栏（或向右滑状态栏）截屏。配合「状态栏双击截屏」1.3 及以上使用，在 jinsb 的 Apps 页面对微信点 Inject 后生效；不写文件、不记日志。",
+   "section": "System",
+   "app": "com.tencent.xin",
+   "file": "packages/com.dongweihuang.doubletapshot.wechat-1.0.json",
+   "sha256": "c6f210fbe91f21923dfeab8720ecfdeb86b41cb8c0723e0a3a9cb9b4c8859af7"
   },
   {
    "id": "com.dongweihuang.statusbarshot",
