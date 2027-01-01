@@ -1,0 +1,63 @@
+# codemagic.yaml - cloud build for jinsb (unsigned arm64e IPA)
+# Repo: https://github.com/dongwei-huang/jinsb
+#
+# What it does:
+#   1. Regenerates jinsb/default_source.json and jinsb/stay.json from the repo sources
+#   2. Builds the app for arm64e with code signing disabled
+#   3. Packs Payload/jinsb.app into an unsigned .ipa and uploads the xcodebuild log
+# The resulting IPA has no signature: sign it yourself with a tool that keeps arm64e
+# (the README's rule: no LiveContainer, no arm64-only re-sign).
+
+workflows:
+  ios-unsigned:
+    name: jinsb unsigned IPA (arm64e)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+      vars:
+        BUNDLE_ID: com.34306.jinsb
+        BUILD_CONFIG: Debug
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Generate source and stay.json
+        script: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos || true
+          python3 tools/make_source.py source --inline jinsb/default_source.json >/dev/null
+          python3 tools/make_stay.py
+          ls -l jinsb/default_source.json jinsb/stay.json
+      - name: Build arm64e (unsigned)
+        script: |
+          set -euo pipefail
+          xcodebuild -project jinsb.xcodeproj -target jinsb -configuration "$BUILD_CONFIG" -sdk iphoneos \
+            SYMROOT="$PWD/out" OBJROOT="$PWD/out/obj" \
+            ARCHS=arm64e ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" DEVELOPMENT_TEAM="" \
+            PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID" \
+            build 2>&1 | tee xcodebuild.log
+      - name: Verify arch and package IPA
+        script: |
+          set -euo pipefail
+          APP="$(find out -type d -name 'jinsb.app' | head -1)"
+          test -n "$APP"
+          echo "APP=$APP"
+          lipo -archs "$APP/jinsb"
+          lipo -archs "$APP/jinsb" | grep -q arm64e
+          rm -rf out/Payload
+          mkdir -p out/Payload
+          cp -R "$APP" out/Payload/jinsb.app
+          (cd out && zip -qry "../jinsb-unsigned-$(date +%Y%m%d)-$(git rev-parse --short HEAD).ipa" Payload)
+          ls -l jinsb-unsigned-*.ipa
+    artifacts:
+      - jinsb-unsigned-*.ipa
+      - xcodebuild.log
+      - out/Debug-iphoneos/*.app
