@@ -3,6 +3,16 @@
  "description": "Tweaks by dongwei-huang for jinsb. Add https://dongwei-huang.github.io/jinsb/ in Sources.",
  "packages": [
   {
+   "id": "com.dongweihuang.doubletapshot",
+   "name": "状态栏双击截屏",
+   "version": "1.0",
+   "author": "dongwei-huang",
+   "description": "双击状态栏截屏（系统截屏），单击仍保留系统的回顶部。不写文件、不记日志。",
+   "section": "System",
+   "file": "packages/com.dongweihuang.doubletapshot-1.0.json",
+   "sha256": "07b6ebadcfae15e3cb7d4538d3023af0aeba9319c5a0b81a21af1bfc656ab80d"
+  },
+  {
    "id": "com.dongweihuang.statusbarshot",
    "name": "StatusBarShot",
    "version": "1.0",
@@ -11,16 +21,6 @@
    "section": "System",
    "file": "packages/com.dongweihuang.statusbarshot-1.0.json",
    "sha256": "94c446342ded7971bccba1557ab4da32f01ad3a4b1b7756869951a8772368a93"
-  },
-  {
-   "id": "com.dongweihuang.statusbartriggers",
-   "name": "状态栏双击截屏",
-   "version": "1.2",
-   "author": "dongwei-huang",
-   "description": "双击状态栏截屏（系统截屏），单击仍保留系统的回顶部。",
-   "section": "System",
-   "file": "packages/com.dongweihuang.statusbartriggers-1.2.json",
-   "sha256": "4958f4051f6b2370bae7021504cc3f8aef9f284597dd823b3af5290899d429dd"
   }
  ],
  "icon": "icon.png"
