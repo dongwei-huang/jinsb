@@ -1,0 +1,31 @@
+{
+ "id": "com.dongweihuang.statusbarshot",
+ "name": "StatusBarShot",
+ "version": "1.0",
+ "author": "dongwei-huang",
+ "description": "Double-tap the status bar to take a screenshot, the way PhoneHelper does.",
+ "section": "System",
+ "prefs": [
+  {
+   "key": "gesture",
+   "title": "Gesture",
+   "kind": "choice",
+   "default": "Double tap",
+   "options": [
+    "Double tap",
+    "Triple tap"
+   ]
+  },
+  {
+   "key": "haptic",
+   "title": "Vibrate when it takes the screenshot",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "kind": "note",
+   "title": "One tap still scrolls to the top. Works on the Home Screen, the Lock Screen and over apps."
+  }
+ ],
+ "script": "// StatusBarShot - double-tap the status bar to take a screenshot, as PhoneHelper does.\n// The script lives in SpringBoard. It hooks the windows SpringBoard draws its status bars in and follows the touches\n// that end there: a touch that stayed on one spot is a tap; two taps within 0.35 s take a screenshot with iOS's own\n// -[UIApplication takeScreenshot] (the one RealActionButton calls). A single tap still scrolls the page to the top.\n// The windows are the two Triggr watches for its status bar tap trigger: SBStatusBarWindow (iOS 17 and later) and\n// UIStatusBarWindow (earlier). iOS 27 keeps them.\nconst MAX_TIME = 400;          // ms a tap may last\nconst MAX_MOVE = 14;           // points a tap may wander\nconst DOUBLE_GAP = 350;        // ms between the two taps (Triggr uses the same window)\nconst TRIPLE_GAP = 500;\nconst COALESCE = 45;           // ms: one touch seen by both hooked windows counts once\nconst COOLDOWN = 700;          // ms after a screenshot before another one can start\n\nlet on = true, down = null, lastTap = 0, quietUntil = 0, taps = [];\n\nfunction shoot() {\n  const now = Date.now();\n  if (now < quietUntil) return;\n  quietUntil = now + COOLDOWN;\n  try { if (pref(\"haptic\")) cls(\"UINotificationFeedbackGenerator\").alloc().init().notificationOccurred_(0); } catch (e) { }\n  try {\n    cls(\"UIApplication\").sharedApplication().takeScreenshot();\n    log(\"StatusBarShot: screenshot\");\n  } catch (e) { log(\"StatusBarShot: \" + e); }\n}\n\nfunction countTap() {\n  const now = Date.now();\n  if (!on || now - lastTap < COALESCE) return;\n  lastTap = now;\n  const triple = String(pref(\"gesture\")) === \"Triple tap\", need = triple ? 3 : 2, span = triple ? TRIPLE_GAP : DOUBLE_GAP;\n  taps = taps.filter(t => now - t < span);\n  taps.push(now);\n  if (taps.length < need) return;\n  taps = [];\n  shoot();\n}\n\nfunction look(event) {\n  if (!on || Number(event.type()) !== 0) return;                   // 0: touches\n  const set = event.allTouches();\n  if (!set || Number(set.count()) !== 1) { down = null; return; }  // one finger only\n  const touch = set.anyObject();\n  if (!touch) return;\n  const phase = Number(touch.phase()), win = touch.window();\n  if (!win) { down = null; return; }\n  const point = touch.locationInView_(win), x = Number(point[0]), y = Number(point[1]), now = Date.now();\n  if (phase === 0) { down = { x: x, y: y, at: now }; return; }     // began\n  if (phase === 4) { down = null; return; }                        // cancelled\n  if (phase !== 3 || !down) return;                                // only the end of a touch counts\n  const from = down; down = null;\n  if (now - from.at > MAX_TIME) return;                            // a hold\n  const dx = x - from.x, dy = y - from.y;\n  if (dx * dx + dy * dy > MAX_MOVE * MAX_MOVE) return;             // a drag or a swipe, not a tap\n  countTap();\n}\n\nfunction watch(name) {\n  try {\n    return hook(name, \"sendEvent:\", (self, orig, event) => {\n      try { look(event); } catch (e) { }\n      orig();\n    });\n  } catch (e) { return false; }\n}\n\nlet hooked = 0;\nif (watch(\"SBStatusBarWindow\")) hooked++;                          // iOS 17 and later: the bar is in a plain window of its own\nif (watch(\"UIStatusBarWindow\")) hooked++;                          // iOS 16 and earlier\nif (!hooked) throw new Error(\"StatusBarShot: no status bar window (SBStatusBarWindow / UIStatusBarWindow) in SpringBoard\");\n\nonSwitch(state => { on = state; taps = []; down = null; });\n"
+}

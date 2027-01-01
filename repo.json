@@ -1,0 +1,17 @@
+{
+ "name": "dongwei-huang · jinsb",
+ "description": "Tweaks by dongwei-huang for jinsb. Add https://dongwei-huang.github.io/jinsb/ in Sources.",
+ "packages": [
+  {
+   "id": "com.dongweihuang.statusbarshot",
+   "name": "StatusBarShot",
+   "version": "1.0",
+   "author": "dongwei-huang",
+   "description": "Double-tap the status bar to take a screenshot, the way PhoneHelper does.",
+   "section": "System",
+   "file": "packages/com.dongweihuang.statusbarshot-1.0.json",
+   "sha256": "94c446342ded7971bccba1557ab4da32f01ad3a4b1b7756869951a8772368a93"
+  }
+ ],
+ "icon": "icon.png"
+}
