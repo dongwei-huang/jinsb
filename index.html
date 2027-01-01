@@ -36,10 +36,10 @@ article p:last-child{margin:0}p[lang]{color:#4d617b}
 <p><strong>安装后</strong><br>装完回到 jinsb 里点一次 Inject 才会启动。与 DuoBar Ring 等 DuoBar 系列插件只保留一个；若还装着原版 DuoBar Capsule（com.lober26.duobar.capsule），请先禁用或卸载。</p>
 </article>
 <article>
-<h2>隐藏状态栏图标 <small>1.0.0</small></h2>
-<p>隐藏状态栏里的静音铃铛（静音模式图标）和 VPN 图标，时间、Wi‑Fi、信号、电量等其它图标不受影响。</p>
+<h2>隐藏状态栏图标 <small>1.1.0</small></h2>
+<p>隐藏状态栏里的静音铃铛（静音模式图标）和 VPN 图标，时间、Wi‑Fi、信号、电量等其它图标不受影响。1.1.0 修复铃铛不生效：iOS 27 铃铛是 STUIStatusBarImageView 里的 symbol(system: bell.slash)，现按类名 + SF Symbol 名称识别；同时移除与 DuoBar 争用的 STUIStatusBarStringView hook。</p>
 <p><strong>设置</strong><br>「隐藏静音铃铛」「隐藏 VPN 图标」两个开关，改完即生效，无需 respring。若某个图标没有被隐藏，可打开「诊断日志」，等图标出现后在 jinsb 的日志页查看 <code>HideIcons:</code> 开头的行。</p>
-<p><strong>安装后</strong><br>装完回到 jinsb 里点一次 Inject 才会启动。</p>
+<p><strong>安装后</strong><br>装完先在 jinsb 的 Tweaks 页打开「隐藏状态栏图标」开关（新装插件默认关闭），再点一次 Inject 才会启动。</p>
 </article>
 </main>
 </html>
