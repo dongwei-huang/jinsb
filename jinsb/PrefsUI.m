@@ -5,6 +5,7 @@
 #import "Sources.h"
 #import "Script.h"
 #import "AppInject.h"
+#import "Resident.h"
 
 // ---------------- one tweak's settings ----------------
 @interface TweakPrefsViewController () <UITextFieldDelegate>
@@ -97,6 +98,7 @@ static NSString *number_text(double v, double step) { return step >= 1 ? [NSStri
 - (NSString *)tableView:(UITableView *)tv titleForHeaderInSection:(NSInteger)s { return _installed.count ? (s ? T(@"From sources") : T(@"Built in")) : nil; }
 - (NSString *)tableView:(UITableView *)tv titleForFooterInSection:(NSInteger)s {
     return s ? T(@"A tweak from a source starts and stops with its switch. Swipe a row to remove it.")
+             : rl_resident_wanted() ? T(@"2nd, NetHUD, ClipLog, RealActionButton and Themes stay without this app where that is possible, and then follow their switch at once. For the others a switch chooses what the next Inject starts, and a running one stays until this app ends. Settings apply at once.")
              : T(@"A switch chooses what the next Inject starts; a tweak that is already running stays until this app ends. Settings apply at once.");
 }
 - (UITableViewCell *)tableView:(UITableView *)tv cellForRowAtIndexPath:(NSIndexPath *)ip {
@@ -112,7 +114,7 @@ static NSString *number_text(double v, double step) { return step >= 1 ? [NSStri
             [c setNeedsLayout]; }); }
     UISwitch *sw = [UISwitch new]; sw.on = rl_tweak_on(name);
     [sw addAction:[UIAction actionWithHandler:^(UIAction *a) { BOOL on = ((UISwitch *)a.sender).on; rl_tweak_set(name, on);
-        if (package) dispatch_async(rl_tweak_queue(), ^{ tweak_script_set_active(name, on); }); }] forControlEvents:UIControlEventValueChanged];
+        dispatch_async(rl_tweak_queue(), ^{ if (package) tweak_script_set_active(name, on); else rl_tweak_switched(name, on); }); }] forControlEvents:UIControlEventValueChanged];
     if (settings) {          // the switch, and a chevron beside it
         UIImageView *chevron = [[UIImageView alloc] initWithImage:[UIImage systemImageNamed:@"chevron.right" withConfiguration:[UIImageSymbolConfiguration configurationWithPointSize:13 weight:UIImageSymbolWeightSemibold]]];
         chevron.tintColor = UIColor.tertiaryLabelColor;

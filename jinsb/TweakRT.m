@@ -8,6 +8,7 @@
 #import "Bridge.h"
 #include <sys/sysctl.h>
 #import "Inject.h"
+#import "Resident.h"
 #include <objc/runtime.h>
 #include <pthread.h>
 #include <ptrauth.h>
@@ -73,6 +74,15 @@ BOOL rl_tweak_on(NSString *name) {
 }
 void rl_tweak_set(NSString *name, BOOL on) { [NSUserDefaults.standardUserDefaults setBool:on forKey:[@"tweak." stringByAppendingString:name]]; }
 
+// Some of the tweaks in this app are also there as a script, which lives in SpringBoard and goes on without this app
+// (Resident.m). Where it starts, the compiled one does not; where it does not, the compiled one runs as ever.
+static NSMutableSet<NSString *> *gCompiled;         // the names whose constructors have run
+static BOOL stays(NSString *name) { NSString *script = rl_resident_builtin(name); return script && rl_resident_start(name, script); }
+void rl_tweak_switched(NSString *name, BOOL on) {
+    if (!g_rl_ready || !gCompiled || !rl_tweak_fits(name) || [gCompiled containsObject:name]) return;
+    if (!on) rl_resident_set_active(name, NO); else if (!stays(name)) rl_log(@"[TWEAK] %@ starts with the next Inject", name);
+}
+
 void rl_tweaks_start(void) {
     static int done; if (done) return; done = 1;
     unsigned long size = 0; void **refs = (void **)getsectiondata(&_mh_execute_header, "__DATA", "__rl_clsrefs", &size); int n = 0, remote = 0;
@@ -83,7 +93,9 @@ void rl_tweaks_start(void) {
     rl_log(@"[TWEAK] %d class references (%d now mean SpringBoard's classes), %d constructors", n, remote, nc);
     for (NSString *name in rl_tweak_names()) if (!rl_tweak_fits(name)) rl_log(@"[TWEAK] %@ is not for this device", name); else if (!rl_tweak_on(name)) rl_log(@"[TWEAK] %@ is switched off (button \"Tweaks\", or the launch argument tweaks=name,name)", name);
     if (!g_inj_local) swizzle_file_readers();
-    void (^run)(void) = ^{ for (int i = 0; i < nc; i++) { if (!ctors[i].fn || !ctors[i].name || !rl_tweak_on(@(ctors[i].name))) continue;
+    void (^run)(void) = ^{ gCompiled = [NSMutableSet set]; NSMutableSet *there = [NSMutableSet set];
+        for (NSString *name in rl_tweak_names()) if (rl_tweak_on(name) && stays(name)) [there addObject:name];
+        for (int i = 0; i < nc; i++) { if (!ctors[i].fn || !ctors[i].name || !rl_tweak_on(@(ctors[i].name)) || [there containsObject:@(ctors[i].name)]) continue; [gCompiled addObject:@(ctors[i].name)];
         void (*fn)(int, char **, char **) = ptrauth_sign_unauthenticated(ptrauth_strip(ctors[i].fn, ptrauth_key_function_pointer), ptrauth_key_function_pointer, 0);
         @try { fn(0, NULL, NULL); } @catch (id e) { rl_log(@"[TWEAK] exception in a constructor of %s: %@", ctors[i].name, e); } } };
     if ([NSProcessInfo.processInfo.arguments containsObject:@"notweaks"]) { rl_log(@"[TWEAK] launch argument \"notweaks\": constructors not run"); return; }
