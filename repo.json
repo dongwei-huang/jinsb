@@ -5,12 +5,12 @@
   {
    "id": "com.dongweihuang.doubletapshot",
    "name": "状态栏双击截屏",
-   "version": "1.1",
+   "version": "1.2",
    "author": "dongwei-huang",
-   "description": "双击状态栏截屏（系统截屏），单击仍保留系统的回顶部。安装后需在 jinsb 里点一次 Inject 才会启动。不写文件、不记日志。",
+   "description": "双击状态栏或在状态栏上向右滑截屏（系统截屏），单击仍保留系统的回顶部。安装后需在 jinsb 里点一次 Inject 才会启动。不写文件、不记日志。",
    "section": "System",
-   "file": "packages/com.dongweihuang.doubletapshot-1.1.json",
-   "sha256": "421d7eeeaf3a2f3f5725d4e4014a377baf0b8763b95651258c3cae2bbf2e1f37"
+   "file": "packages/com.dongweihuang.doubletapshot-1.2.json",
+   "sha256": "f6b3e96556836f4f0f48eea062bca8ac15b370bfc77898924f258f0a57c25bf2"
   },
   {
    "id": "com.dongweihuang.statusbarshot",
