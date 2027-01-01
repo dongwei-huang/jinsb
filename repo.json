@@ -67,16 +67,6 @@
    "sha256": "94c446342ded7971bccba1557ab4da32f01ad3a4b1b7756869951a8772368a93"
   },
   {
-   "id": "com.dongweihuang.duobar.capsule",
-   "name": "DuoBar 胶囊状态栏",
-   "version": "1.1.4",
-   "author": "Lober26 / dongwei-huang",
-   "description": "状态栏右侧的胶囊指示器：电量百分比、Wi‑Fi 和四格蜂窝信号。可调大小、位置以及与灵动岛的间距。基于 Lober26 的 DuoBar Capsule 1.1.0 修改：界面汉化，并修复打开／关闭主屏文件夹等过渡动画时瞬间闪回系统原图标的问题。DuoBar 系列只开一个，原版请先禁用。",
-   "section": "Status Bar",
-   "file": "packages/com.dongweihuang.duobar.capsule-1.1.4.json",
-   "sha256": "8908d6e45d2faa2a085c523c87b33e7dad01f7db419dee728c253a71d9ea8b87"
-  },
-  {
    "id": "com.dongweihuang.hidestatusbaricons",
    "name": "隐藏状态栏图标",
    "version": "1.0.0",
@@ -85,6 +75,16 @@
    "section": "Status Bar",
    "file": "packages/com.dongweihuang.hidestatusbaricons-1.0.0.json",
    "sha256": "24371277d8a1ecdddcf259c077198905d6c7f4f23169a5d0947ea36eb38ac715"
+  },
+  {
+   "id": "com.dongweihuang.duobar.capsule",
+   "name": "DuoBar 胶囊状态栏",
+   "version": "1.1.5",
+   "author": "Lober26 / dongwei-huang",
+   "description": "状态栏右侧的胶囊指示器：电量百分比、Wi‑Fi 和四格蜂窝信号。可调大小、位置以及与灵动岛的间距。基于 Lober26 的 DuoBar Capsule 1.1.0 修改：界面汉化，并修复打开／关闭主屏文件夹等过渡动画时瞬间闪回系统原图标的问题。DuoBar 系列只开一个，原版请先禁用。",
+   "section": "Status Bar",
+   "file": "packages/com.dongweihuang.duobar.capsule-1.1.5.json",
+   "sha256": "953b0c135bb36f303b90b796a4d7e2f7581e532be97fab96583abe5ad13b02c2"
   }
  ],
  "icon": "icon.png"
