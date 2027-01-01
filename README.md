@@ -36,6 +36,7 @@ iOS 27.0 - 27.2.1, and the betas from 27.0 beta 3 to 27.2.
 | ClearDock | removes the glass behind the floating dock (iPhone Duo, iPad) |
 | LabelFade | fades or hides the names under the icons |
 | NoPageDots | hides the page dots |
+| StatusBarShot | double-tap the status bar to take a screenshot (double or triple tap, like PhoneHelper) |
 
 ## Tweaks for apps
 

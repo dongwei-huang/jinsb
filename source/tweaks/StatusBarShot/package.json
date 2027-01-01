@@ -1,0 +1,27 @@
+{
+  "id": "com.dongweihuang.statusbarshot",
+  "name": "StatusBarShot",
+  "version": "1.0",
+  "author": "dongwei-huang",
+  "section": "System",
+  "description": "Double-tap the status bar to take a screenshot, the way PhoneHelper does.",
+  "prefs": [
+    {
+      "key": "gesture",
+      "title": "Gesture",
+      "kind": "choice",
+      "default": "Double tap",
+      "options": ["Double tap", "Triple tap"]
+    },
+    {
+      "key": "haptic",
+      "title": "Vibrate when it takes the screenshot",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "kind": "note",
+      "title": "One tap still scrolls to the top. Works on the Home Screen, the Lock Screen and over apps."
+    }
+  ]
+}
