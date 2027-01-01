@@ -84,7 +84,7 @@
    "description": "状态栏右侧的胶囊指示器：电量百分比、Wi‑Fi 和四格蜂窝信号。可调大小、位置以及与灵动岛的间距。基于 Lober26 的 DuoBar Capsule 1.1.0 修改：界面汉化，并修复打开／关闭主屏文件夹等过渡动画时瞬间闪回系统原图标的问题。DuoBar 系列只开一个，原版请先禁用。",
    "section": "Status Bar",
    "file": "packages/com.dongweihuang.duobar.capsule-1.1.6.json",
-   "sha256": "09a50c669b468542e70f9e9de74dccaadb1a8ecf28c57b26355c79b463379805"
+   "sha256": "20676089fb4c83250cf01850f03fc3067f8ab491eca7bb867d3db8078544995c"
   }
  ],
  "icon": "icon.png"
