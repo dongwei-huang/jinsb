@@ -11,6 +11,16 @@
    "section": "System",
    "file": "packages/com.dongweihuang.statusbarshot-1.0.json",
    "sha256": "94c446342ded7971bccba1557ab4da32f01ad3a4b1b7756869951a8772368a93"
+  },
+  {
+   "id": "com.dongweihuang.statusbartriggers",
+   "name": "StatusBar Triggers",
+   "version": "1.0",
+   "author": "dongwei-huang",
+   "description": "Run an action on a status bar gesture: double tap, triple tap, hold, swipe left or swipe right.",
+   "section": "System",
+   "file": "packages/com.dongweihuang.statusbartriggers-1.0.json",
+   "sha256": "8e76e1be00a0219cf40f2d7d0416cf89c6f6b8352745a664175a8ab3a1eaff9f"
   }
  ],
  "icon": "icon.png"
