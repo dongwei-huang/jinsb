@@ -95,6 +95,17 @@
    "section": "09 系统工具",
    "file": "packages/com.ajie.global120hz-1.0-zh1.json",
    "sha256": "58ffa941ff01ac393d3c1cbfe4b365f5fc0f65a90358b7cad8a2cbad18108640"
+  },
+  {
+   "id": "com.leguan.jinsb.edgequickpanel",
+   "name": "侧边全能效率面板 · EdgeQuickPanel",
+   "version": "1.7.3",
+   "author": "樂樂觀",
+   "description": "v1.7.3 (DEV)：秒开性能优化！未启用「双击把手」时不再等待 0.35s 双击判定；打开面板时复用已构建的玻璃视图与按钮，仅刷新开关状态与电量，告别 1 秒卡顿！",
+   "section": "08 效率与手势",
+   "only": "bar",
+   "file": "packages/com.leguan.jinsb.edgequickpanel-1.7.3.json",
+   "sha256": "f1209b18e05bdc217475c4dba35394af9e24ce647fcb8ca01052e0e24ea47786"
   }
  ],
  "icon": "icon.png"
