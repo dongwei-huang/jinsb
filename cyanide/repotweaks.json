@@ -1,0 +1,24 @@
+{
+  "repoName": "dongwei-huang's Cyanide Tweaks",
+  "author": "dongwei-huang",
+  "tweaks": [
+    {
+      "id": "com.34306.disable-app-library",
+      "name": "Disable App Library",
+      "description": "Removes the App Library page after the last Home Screen page (Cyanide RepoTweaks JS port of the jinsb tweak). Applies while Cyanide is connected; respring to restore the page.",
+      "version": "1.0.0",
+      "author": "dongwei-huang",
+      "symbol": "square.grid.2x2.fill",
+      "scriptURL": "https://raw.githubusercontent.com/dongwei-huang/jinsb/source/cyanide/tweaks/disable-app-library.js"
+    },
+    {
+      "id": "com.34306.double-tap-to-lock",
+      "name": "Double-Tap to Lock",
+      "description": "Double-tap an empty area of the Home Screen or Lock Screen to lock the device (Cyanide RepoTweaks JS port of the jinsb tweak). Respring to remove the tap catchers.",
+      "version": "1.0.0",
+      "author": "dongwei-huang",
+      "symbol": "lock.fill",
+      "scriptURL": "https://raw.githubusercontent.com/dongwei-huang/jinsb/source/cyanide/tweaks/double-tap-to-lock.js"
+    }
+  ]
+}
